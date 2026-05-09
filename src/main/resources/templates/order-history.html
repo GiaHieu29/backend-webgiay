@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch sử đơn hàng - Hieu Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+        
+        /* Top Bar */
+        .top-bar {
+            background: #000000;
+            color: #999;
+            padding: 8px 0;
+            font-size: 0.85rem;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        
+        .top-bar a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .top-bar a:hover {
+            color: #ff6b35;
+        }
+        
+        /* Header */
+        .main-header {
+            background: #1a1a1a;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            border-bottom: 2px solid #ff6b35;
+            margin-bottom: 40px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff6b35;
+            text-decoration: none;
+            text-shadow: 0 0 10px rgba(255,107,53,0.5);
+        }
+        
+        .header-icons a {
+            color: #e0e0e0;
+            font-size: 1.4rem;
+            margin-left: 20px;
+            transition: all 0.3s;
+        }
+        
+        .header-icons a:hover {
+            color: #ff6b35;
+            transform: scale(1.1);
+        }
+        
+        /* Page Container */
+        .page-container {
+            padding: 40px 0 80px;
+        }
+        
+        .page-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .page-title h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255,107,53,0.3);
+        }
+        
+        .page-title p {
+            color: #999;
+            font-size: 1.1rem;
+        }
+        
+        /* Order Card */
+        .order-card {
+            background: #141414;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #2a2a2a;
+            transition: all 0.3s;
+        }
+        
+        .order-card:hover {
+            border-color: #ff6b35;
+            box-shadow: 0 6px 30px rgba(255,107,53,0.2);
+        }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #2a2a2a;
+            margin-bottom: 20px;
+        }
+        
+        .order-id {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff;
+        }
+        
+        .order-date {
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        .order-status {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+        
+        .status-pending {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+            border: 1px solid #ffc107;
+        }
+        
+        .status-confirmed {
+            background: rgba(13, 202, 240, 0.2);
+            color: #0dcaf0;
+            border: 1px solid #0dcaf0;
+        }
+        
+        .status-shipping {
+            background: rgba(13, 110, 253, 0.2);
+            color: #0d6efd;
+            border: 1px solid #0d6efd;
+        }
+        
+        .status-delivered {
+            background: rgba(25, 135, 84, 0.2);
+            color: #198754;
+            border: 1px solid #198754;
+        }
+        
+        .status-cancelled {
+            background: rgba(220, 53, 69, 0.2);
+            color: #dc3545;
+            border: 1px solid #dc3545;
+        }
+        
+        .order-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-item i {
+            color: #ff6b35;
+            font-size: 1.2rem;
+        }
+        
+        .info-label {
+            color: #999;
+            font-size: 0.85rem;
+        }
+        
+        .info-value {
+            color: #fff;
+            font-weight: 600;
+        }
+        
+        .order-items {
+            background: #0a0a0a;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .order-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px 0;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #1a1a1a;
+        }
+        
+        .item-info {
+            flex: 1;
+        }
+        
+        .item-name {
+            color: #fff;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .item-details {
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        .item-price {
+            color: #ff6b35;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 2px solid #2a2a2a;
+        }
+        
+        .total-label {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff;
+        }
+        
+        .total-amount {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff6b35;
+        }
+        
+        .order-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn-detail {
+            flex: 1;
+            background: transparent;
+            color: #ff6b35;
+            border: 2px solid #ff6b35;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+        }
+        
+        .btn-detail:hover {
+            background: #ff6b35;
+            color: white;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+        }
+        
+        .empty-icon {
+            font-size: 5rem;
+            color: #2a2a2a;
+            margin-bottom: 20px;
+        }
+        
+        .empty-text {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .btn-shop {
+            background: #ff6b35;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        
+        .btn-shop:hover {
+            background: #ff5722;
+            transform: translateY(-2px);
+            color: white;
+        }
+        
+        /* Footer */
+        .main-footer {
+            background: #000000;
+            color: #999;
+            padding: 30px 0;
+            border-top: 2px solid #ff6b35;
+            margin-top: 60px;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .page-title h1 {
+                font-size: 2rem;
+            }
+            
+            .order-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .order-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .order-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <i class="bi bi-telephone"></i> Hotline: 1900-HIEU | 
+                <i class="bi bi-envelope"></i> support@hieustore.com
+            </div>
+            <div>
+                <span th:if="${session.role == 'ADMIN'}">
+                    <a href="/admin/dashboard" style="color: #ff6b35; font-weight: 600;">
+                        <i class="bi bi-speedometer2"></i> Admin Panel
+                    </a>
+                    <span class="mx-2" style="color: #666;">|</span>
+                </span>
+                <span style="color: #ff6b35;">
+                    <i class="bi bi-person-circle"></i> <span th:text="${session.username}">User</span>
+                </span>
+                <span class="mx-2" style="color: #666;">|</span>
+                <a href="/logout">
+                    <i class="bi bi-box-arrow-right"></i> Đăng xuất
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Header -->
+<header class="main-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <a href="/" class="logo">
+                    <i class="bi bi-shop"></i> HIEU STORE
+                </a>
+            </div>
+            <div class="col-md-6 text-end header-icons">
+                <a href="/" title="Trang chủ">
+                    <i class="bi bi-house-door"></i>
+                </a>
+                <a href="/cart" title="Giỏ hàng">
+                    <i class="bi bi-cart3"></i>
+                </a>
+                <a href="/profile" title="Tài khoản">
+                    <i class="bi bi-person-circle"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Page Container -->
+<div class="page-container">
+    <div class="container">
+        <!-- Page Title -->
+        <div class="page-title">
+            <h1><i class="bi bi-clock-history"></i> LỊCH SỬ ĐƠN HÀNG</h1>
+            <p>Theo dõi tất cả đơn hàng của bạn</p>
+        </div>
+
+        <!-- Orders List -->
+        <div th:if="${orders != null and !orders.isEmpty()}">
+            <div class="order-card" th:each="order : ${orders}">
+                <!-- Order Header -->
+                <div class="order-header">
+                    <div>
+                        <div class="order-id">
+                            <i class="bi bi-receipt"></i> Đơn hàng #<span th:text="${order.id}">1</span>
+                        </div>
+                        <div class="order-date">
+                            <i class="bi bi-calendar3"></i> 
+                            <span th:text="${#temporals.format(order.orderDate, 'dd/MM/yyyy HH:mm')}">01/11/2024 10:30</span>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="order-status" 
+                              th:classappend="${order.status.name() == 'PENDING' ? 'status-pending' : 
+                                             order.status.name() == 'CONFIRMED' ? 'status-confirmed' :
+                                             order.status.name() == 'SHIPPING' ? 'status-shipping' :
+                                             order.status.name() == 'DELIVERED' ? 'status-delivered' : 'status-cancelled'}"
+                              th:text="${order.status.name() == 'PENDING' ? 'Chờ xác nhận' :
+                                       order.status.name() == 'CONFIRMED' ? 'Đã xác nhận' :
+                                       order.status.name() == 'SHIPPING' ? 'Đang giao' :
+                                       order.status.name() == 'DELIVERED' ? 'Đã giao' : 'Đã hủy'}">
+                            Chờ xác nhận
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Order Info -->
+                <div class="order-info">
+                    <div class="info-item">
+                        <i class="bi bi-person"></i>
+                        <div>
+                            <div class="info-label">Người nhận</div>
+                            <div class="info-value" th:text="${order.customerName}">Nguyễn Văn A</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="bi bi-telephone"></i>
+                        <div>
+                            <div class="info-label">Số điện thoại</div>
+                            <div class="info-value" th:text="${order.customerPhone}">0901234567</div>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="bi bi-geo-alt"></i>
+                        <div>
+                            <div class="info-label">Địa chỉ giao hàng</div>
+                            <div class="info-value" th:text="${order.shippingAddress}">123 Đường ABC</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Items -->
+                <div class="order-items">
+                    <div class="order-item" th:each="item : ${order.orderItems}">
+                        <img th:src="${item.product.imageUrl}" th:alt="${item.product.name}" 
+                             class="item-image" onerror="this.src='/images/no-image.jpg'">
+                        <div class="item-info">
+                            <div class="item-name" th:text="${item.product.name}">Nike Air Max 270</div>
+                            <div class="item-details">
+                                Số lượng: <span th:text="${item.quantity}">1</span> × 
+                                <span th:text="${#numbers.formatDecimal(item.price, 0, 'COMMA', 0, 'POINT')} + '₫'">2,500,000₫</span>
+                            </div>
+                        </div>
+                        <div class="item-price" 
+                             th:text="${#numbers.formatDecimal(item.quantity * item.price, 0, 'COMMA', 0, 'POINT')} + '₫'">
+                            2,500,000₫
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Total -->
+                <div class="order-total">
+                    <div class="total-label">Tổng tiền:</div>
+                    <div class="total-amount" 
+                         th:text="${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT')} + '₫'">
+                        2,500,000₫
+                    </div>
+                </div>
+
+                <!-- Order Actions -->
+                <div class="order-actions">
+                    <a th:href="@{/my-order/{id}(id=${order.id})}" class="btn-detail">
+                        <i class="bi bi-eye"></i> Xem chi tiết
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div th:if="${orders == null or orders.isEmpty()}" class="empty-state">
+            <div class="empty-icon">
+                <i class="bi bi-cart-x"></i>
+            </div>
+            <div class="empty-text">
+                Bạn chưa có đơn hàng nào
+            </div>
+            <a href="/product" class="btn-shop">
+                <i class="bi bi-bag"></i> Mua sắm ngay
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="main-footer">
+    <div class="container">
+        <p>&copy; 2025 Hieu Store. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

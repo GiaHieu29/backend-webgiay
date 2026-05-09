@@ -1,0 +1,334 @@
+<!-- Admin Header Template - Hieu Store -->
+<style>
+    :root {
+        --sidebar-width: 260px;
+        --primary-color: #ff6b35;
+        --sidebar-bg: #1a1d29;
+        --sidebar-hover: #2c3142;
+    }
+    
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #0a0a0a !important;
+        color: #e0e0e0 !important;
+        margin: 0;
+    }
+    
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: var(--sidebar-width);
+        background: var(--sidebar-bg);
+        padding: 0;
+        overflow-y: auto;
+        z-index: 1000;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.5);
+    }
+    
+    .sidebar-header {
+        padding: 25px 20px;
+        background: linear-gradient(135deg, #ff6b35 0%, #ff8c5a 100%);
+        color: white;
+        text-align: center;
+    }
+    
+    .sidebar-header h4 {
+        margin: 0;
+        font-weight: 600;
+        font-size: 1.3rem;
+        text-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+    
+    .sidebar-menu {
+        padding: 20px 0;
+    }
+    
+    .sidebar-menu a {
+        display: flex;
+        align-items: center;
+        padding: 15px 25px;
+        color: #b8bcc8;
+        text-decoration: none;
+        transition: all 0.3s;
+        border-left: 3px solid transparent;
+    }
+    
+    .sidebar-menu a:hover {
+        background: var(--sidebar-hover);
+        color: white;
+        border-left-color: var(--primary-color);
+    }
+    
+    .sidebar-menu a.active {
+        background: var(--sidebar-hover);
+        color: white;
+        border-left-color: var(--primary-color);
+    }
+    
+    .sidebar-menu a i {
+        font-size: 1.2rem;
+        width: 30px;
+    }
+    
+    .main-content {
+        margin-left: var(--sidebar-width);
+        padding: 0;
+        background: #0a0a0a !important;
+        min-height: 100vh;
+    }
+    
+    .top-navbar {
+        background: #141414;
+        padding: 15px 30px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid #ff6b35;
+    }
+    
+    .content-area {
+        padding: 30px;
+        background: #0a0a0a !important;
+    }
+    
+    .user-avatar {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #ff6b35 0%, #ff8c5a 100%);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 1.2rem;
+    }
+    
+    .breadcrumb {
+        background: transparent;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .breadcrumb-item a {
+        color: #ff6b35;
+        text-decoration: none;
+    }
+    
+    .breadcrumb-item.active {
+        color: #999;
+    }
+    
+    h2, h3, h4, h5 {
+        color: #ff6b35;
+    }
+    
+    .card {
+        background: #141414;
+        border: 1px solid #2a2a2a;
+        color: #e0e0e0;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+    
+    .card-header {
+        background: #1a1a1a;
+        border-bottom: 1px solid #2a2a2a;
+        color: #ff6b35;
+        font-weight: 600;
+    }
+    
+    .table {
+        color: #e0e0e0;
+    }
+    
+    .table thead {
+        background: #1a1a1a;
+        border-bottom: 2px solid #ff6b35;
+    }
+    
+    .table thead th {
+        color: #ff6b35;
+        border: none;
+    }
+    
+    .table tbody tr {
+        border-bottom: 1px solid #2a2a2a;
+    }
+    
+    .table tbody tr:hover {
+        background: #1a1a1a;
+    }
+    
+    .table tbody td {
+        border: none;
+    }
+    
+    .btn-primary {
+        background: #ff6b35;
+        border: none;
+    }
+    
+    .btn-primary:hover {
+        background: #ff5722;
+        box-shadow: 0 4px 15px rgba(255,107,53,0.4);
+    }
+    
+    .btn-warning {
+        background: #ffc107;
+        border: none;
+        color: #000;
+    }
+    
+    .btn-danger {
+        background: #dc3545;
+        border: none;
+    }
+    
+    .btn-success {
+        background: #28a745;
+        border: none;
+    }
+    
+    .btn-info {
+        background: #17a2b8;
+        border: none;
+    }
+    
+    .btn-secondary {
+        background: #2a2a2a;
+        border: none;
+        color: #e0e0e0;
+    }
+    
+    .form-control, .form-select {
+        background: #0a0a0a;
+        border: 1px solid #2a2a2a;
+        color: #e0e0e0;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        background: #0a0a0a;
+        border-color: #ff6b35;
+        color: #e0e0e0;
+        box-shadow: 0 0 10px rgba(255,107,53,0.3);
+    }
+    
+    .form-label {
+        color: #b0b0b0;
+    }
+    
+    .badge {
+        font-weight: 600;
+    }
+    
+    .bg-primary {
+        background: #ff6b35 !important;
+    }
+    
+    .bg-success {
+        background: #28a745 !important;
+    }
+    
+    .bg-danger {
+        background: #dc3545 !important;
+    }
+    
+    .bg-warning {
+        background: #ffc107 !important;
+        color: #000 !important;
+    }
+    
+    .bg-info {
+        background: #17a2b8 !important;
+    }
+    
+    .text-muted {
+        color: #999 !important;
+    }
+    
+    /* Ensure dark theme for all pages */
+    html {
+        background: #0a0a0a !important;
+    }
+    
+    /* Override Bootstrap defaults */
+    .container, .container-fluid {
+        background: transparent !important;
+    }
+    
+    .row {
+        background: transparent !important;
+    }
+    
+    .col, [class*="col-"] {
+        background: transparent !important;
+    }
+    
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: #2a2a2a #0a0a0a;
+    }
+    
+    *::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+    
+    *::-webkit-scrollbar-track {
+        background: #0a0a0a;
+    }
+    
+    *::-webkit-scrollbar-thumb {
+        background: #2a2a2a;
+        border-radius: 4px;
+    }
+    
+    *::-webkit-scrollbar-thumb:hover {
+        background: #3a3a3a;
+    }
+</style>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="sidebar-header">
+        <h4><i class="bi bi-shop"></i> HIEU STORE</h4>
+        <small>Admin Panel</small>
+    </div>
+    
+    <div class="sidebar-menu">
+        <a href="/admin/dashboard" th:classappend="${activePage == 'dashboard'} ? 'active' : ''">
+            <i class="bi bi-speedometer2"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="/admin/products" th:classappend="${activePage == 'products'} ? 'active' : ''">
+            <i class="bi bi-box-seam"></i>
+            <span>Quản lý sản phẩm</span>
+        </a>
+        <a href="/admin/orders" th:classappend="${activePage == 'orders'} ? 'active' : ''">
+            <i class="bi bi-cart-check"></i>
+            <span>Quản lý đơn hàng</span>
+        </a>
+        <a href="/admin/users" th:classappend="${activePage == 'users'} ? 'active' : ''">
+            <i class="bi bi-people"></i>
+            <span>Quản lý người dùng</span>
+        </a>
+        
+        <hr style="border-color: #2c3142; margin: 20px 15px;">
+        
+        <a href="/" target="_blank">
+            <i class="bi bi-globe"></i>
+            <span>Xem website</span>
+        </a>
+        <a href="/profile">
+            <i class="bi bi-person-circle"></i>
+            <span>Thông tin cá nhân</span>
+        </a>
+        <a href="/logout">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Đăng xuất</span>
+        </a>
+    </div>
+</div>

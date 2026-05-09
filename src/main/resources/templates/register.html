@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký - Hieu Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0;
+        }
+        .register-container {
+            background: #141414;
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.8), 0 0 30px rgba(255,107,53,0.2);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            margin: 20px 0;
+            border: 1px solid #2a2a2a;
+        }
+        .register-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .register-header h2 {
+            color: #ff6b35;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(255,107,53,0.5);
+        }
+        .register-header p {
+            color: #999;
+        }
+        .form-control {
+            background: #0a0a0a;
+            border: 2px solid #2a2a2a;
+            color: #e0e0e0;
+            padding: 12px 15px;
+            border-radius: 10px;
+        }
+        .form-control:focus {
+            background: #0a0a0a;
+            border-color: #ff6b35;
+            color: #e0e0e0;
+            box-shadow: 0 0 15px rgba(255,107,53,0.3);
+        }
+        .form-label {
+            color: #b0b0b0;
+            font-weight: 500;
+        }
+        .btn-register {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            background: #ff6b35;
+            border: none;
+            border-radius: 10px;
+        }
+        .btn-register:hover {
+            background: #ff5722;
+            box-shadow: 0 5px 25px rgba(255,107,53,0.5);
+        }
+        a {
+            color: #ff6b35;
+        }
+        a:hover {
+            color: #ff5722;
+        }
+        .alert-danger {
+            background: #3a1a1a;
+            color: #f87171;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-header">
+            <h2><i class="bi bi-shop"></i> HIEU STORE</h2>
+            <p class="text-muted">Đăng ký tài khoản mới</p>
+        </div>
+
+        <div th:if="${error}" class="alert alert-danger" role="alert">
+            <span th:text="${error}"></span>
+        </div>
+
+        <form th:action="@{/register}" method="post">
+            <div class="mb-3">
+                <label for="username" class="form-label">Tên đăng nhập *</label>
+                <input type="text" class="form-control" id="username" name="username" 
+                       placeholder="Nhập tên đăng nhập" required autofocus>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Mật khẩu *</label>
+                <input type="password" class="form-control" id="password" name="password" 
+                       placeholder="Nhập mật khẩu" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="fullName" class="form-label">Họ và tên *</label>
+                <input type="text" class="form-control" id="fullName" name="fullName" 
+                       placeholder="Nhập họ và tên" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email *</label>
+                <input type="email" class="form-control" id="email" name="email" 
+                       placeholder="Nhập email" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="phoneNumber" class="form-label">Số điện thoại</label>
+                <input type="tel" class="form-control" id="phoneNumber" name="phoneNumber" 
+                       placeholder="Nhập số điện thoại">
+            </div>
+
+            <div class="mb-3">
+                <label for="address" class="form-label">Địa chỉ</label>
+                <textarea class="form-control" id="address" name="address" rows="2" 
+                          placeholder="Nhập địa chỉ"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-success btn-register">Đăng ký</button>
+        </form>
+
+        <hr class="my-4">
+
+        <div class="text-center">
+            <p class="mb-2">Đã có tài khoản? <a th:href="@{/login}">Đăng nhập ngay</a></p>
+            <p><a th:href="@{/}">← Quay lại trang chủ</a></p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

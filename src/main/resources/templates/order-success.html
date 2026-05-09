@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt hàng thành công - Hieu Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+        }
+        
+        .navbar {
+            background: #1a1a1a !important;
+            border-bottom: 2px solid #ff6b35;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        
+        .navbar-brand {
+            color: #ff6b35 !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-shadow: 0 0 10px rgba(255,107,53,0.5);
+        }
+        
+        .success-icon {
+            font-size: 6rem;
+            color: #28a745;
+            animation: scaleIn 0.5s ease-out;
+        }
+        
+        @keyframes scaleIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+        
+        h1 {
+            color: #ff6b35;
+            text-shadow: 0 0 15px rgba(255,107,53,0.3);
+        }
+        
+        .card {
+            background: #141414;
+            border: 1px solid #2a2a2a;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        
+        .card-header {
+            background: #1a1a1a !important;
+            border-bottom: 2px solid #ff6b35;
+            color: #ff6b35 !important;
+        }
+        
+        .card-body p {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        
+        .card-body p:last-child {
+            border-bottom: none;
+        }
+        
+        .card-body strong {
+            color: #ff6b35;
+        }
+        
+        .text-danger {
+            color: #ff6b35 !important;
+        }
+        
+        .badge {
+            background: #ffd700 !important;
+            color: #000 !important;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+        
+        .qr-payment-info {
+            background: #1a1a1a;
+            border: 2px solid #ff6b35;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        
+        .qr-code-success {
+            max-width: 250px;
+            border-radius: 12px;
+            border: 3px solid #ff6b35;
+            box-shadow: 0 0 30px rgba(255,107,53,0.4);
+        }
+        
+        .bank-info-box {
+            background: #0a0a0a;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .btn-primary {
+            background: #ff6b35;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: #ff5722;
+            box-shadow: 0 4px 15px rgba(255,107,53,0.4);
+        }
+        
+        .btn-success {
+            background: #28a745;
+            border: none;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        footer {
+            background: #000000;
+            color: #999;
+            border-top: 2px solid #ff6b35;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <i class="bi bi-shop"></i> HIEU STORE
+        </a>
+    </div>
+</nav>
+
+<!-- Success Message -->
+<div class="container mt-5">
+    <div class="text-center">
+        <div class="success-icon"><i class="bi bi-check-circle-fill"></i></div>
+        <h1 class="mt-4">Đặt hàng thành công!</h1>
+        <p class="lead" style="color: #b0b0b0;">Cảm ơn bạn đã mua hàng tại Hieu Store</p>
+    </div>
+
+    <div class="card mt-5 mx-auto" style="max-width: 700px;">
+        <div class="card-header">
+            <h5 class="mb-0"><i class="bi bi-receipt"></i> Thông tin đơn hàng</h5>
+        </div>
+        <div class="card-body">
+            <p>
+                <strong><i class="bi bi-hash"></i> Mã đơn hàng:</strong> 
+                <span style="color: #e0e0e0;">#<span th:text="${order.id}">12345</span></span>
+            </p>
+            <p>
+                <strong><i class="bi bi-person"></i> Tên khách hàng:</strong> 
+                <span style="color: #e0e0e0;" th:text="${order.customerName}">Nguyễn Văn A</span>
+            </p>
+            <p>
+                <strong><i class="bi bi-envelope"></i> Email:</strong> 
+                <span style="color: #e0e0e0;" th:text="${order.customerEmail}">email@example.com</span>
+            </p>
+            <p>
+                <strong><i class="bi bi-telephone"></i> Số điện thoại:</strong> 
+                <span style="color: #e0e0e0;" th:text="${order.customerPhone}">0901234567</span>
+            </p>
+            <p>
+                <strong><i class="bi bi-geo-alt"></i> Địa chỉ giao hàng:</strong> 
+                <span style="color: #e0e0e0;" th:text="${order.shippingAddress}">123 Đường ABC</span>
+            </p>
+            <p>
+                <strong><i class="bi bi-cash-stack"></i> Tổng tiền:</strong> 
+                <span class="text-danger fw-bold fs-4" th:text="${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT')} + '₫'">
+                    10,000,000₫
+                </span>
+            </p>
+            <p>
+                <strong><i class="bi bi-wallet2"></i> Phương thức thanh toán:</strong>
+                <span th:if="${paymentMethod == 'COD'}" style="color: #28a745;">
+                    <i class="bi bi-cash-coin"></i> Thanh toán khi nhận hàng (COD)
+                </span>
+                <span th:if="${paymentMethod == 'BANK_TRANSFER'}" style="color: #ff6b35;">
+                    <i class="bi bi-qr-code"></i> Chuyển khoản ngân hàng
+                </span>
+            </p>
+            <p style="border-bottom: none;">
+                <strong><i class="bi bi-hourglass-split"></i> Trạng thái:</strong> 
+                <span class="badge">Chờ xử lý</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- QR Payment Info (Only show if Bank Transfer) -->
+    <div th:if="${paymentMethod == 'BANK_TRANSFER'}" class="qr-payment-info mx-auto" style="max-width: 700px;">
+        <h5 class="text-center mb-4" style="color: #ff6b35;">
+            <i class="bi bi-qr-code-scan"></i> Vui lòng hoàn tất thanh toán
+        </h5>
+        <div class="text-center">
+            <!-- Dynamic QR Code with order amount and customer name -->
+            <img th:src="'https://img.vietqr.io/image/970436-1033752454-compact2.png?amount=' + ${order.totalAmount} + '&addInfo=Thanh%20toan%20don%20hang%20' + ${order.id} + '&accountName=PHAM%20GIA%20HIEU'" 
+                 alt="QR Code Vietcombank" class="qr-code-success mb-3">
+            
+            <div class="bank-info-box">
+                <p style="color: #b0b0b0; margin-bottom: 10px;">
+                    <strong style="color: #ff6b35;">Ngân hàng:</strong> Vietcombank
+                </p>
+                <p style="color: #b0b0b0; margin-bottom: 10px;">
+                    <strong style="color: #ff6b35;">Chủ tài khoản:</strong> PHAM GIA HIEU
+                </p>
+                <p style="color: #b0b0b0; margin-bottom: 10px;">
+                    <strong style="color: #ff6b35;">Số tài khoản:</strong> 1033752454
+                </p>
+                <p style="color: #b0b0b0; margin-bottom: 10px;">
+                    <strong style="color: #ff6b35;">Số tiền:</strong> 
+                    <span style="color: #ff6b35; font-weight: bold; font-size: 1.2rem;" 
+                          th:text="${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT')} + '₫'">
+                        10,000,000₫
+                    </span>
+                </p>
+                <p style="color: #b0b0b0; margin-bottom: 0;">
+                    <strong style="color: #ff6b35;">Nội dung chuyển khoản:</strong> 
+                    <span style="color: #ffd700; font-weight: bold;">Thanh toan don hang <span th:text="${order.id}">123</span></span>
+                </p>
+            </div>
+            
+            <div class="alert alert-warning mt-3" style="background: #2a2a2a; border: 2px solid #ffd700; color: #ffd700;">
+                <i class="bi bi-exclamation-triangle-fill"></i> 
+                <strong>Lưu ý:</strong> Vui lòng chuyển khoản đúng số tiền và nội dung. Đơn hàng sẽ được xử lý sau khi chúng tôi xác nhận thanh toán!
+            </div>
+        </div>
+    </div>
+
+    <!-- COD Info -->
+    <div th:if="${paymentMethod == 'COD'}" class="text-center mt-4">
+        <div class="alert alert-info mx-auto" style="max-width: 700px; background: #1a1a1a; border: 2px solid #28a745; color: #28a745;">
+            <i class="bi bi-info-circle-fill"></i> 
+            Bạn sẽ thanh toán bằng tiền mặt khi nhận hàng. Chúng tôi sẽ liên hệ với bạn sớm nhất để xác nhận đơn hàng!
+        </div>
+    </div>
+
+    <div class="text-center mt-5 mb-5">
+        <div class="d-flex gap-3 justify-content-center">
+            <a href="/" class="btn btn-primary btn-lg">
+                <i class="bi bi-house"></i> Về trang chủ
+            </a>
+            <a href="/product" class="btn btn-success btn-lg">
+                <i class="bi bi-bag-plus"></i> Tiếp tục mua sắm
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="text-center p-4">
+    <p class="mb-0">© 2025 Hieu Store - All rights reserved</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

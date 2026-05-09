@@ -1,0 +1,376 @@
+/* ========================================
+   HIEU STORE - DARK THEME
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0a0a0a;
+    color: #e0e0e0;
+}
+
+/* ========== TOP BAR ========== */
+.top-bar {
+    background: #000000;
+    color: #999;
+    padding: 8px 0;
+    font-size: 0.85rem;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.top-bar a {
+    color: #999;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.top-bar a:hover {
+    color: #ff6b35;
+}
+
+/* ========== HEADER ========== */
+.main-header {
+    background: #1a1a1a;
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid #ff6b35;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #ff6b35;
+    text-decoration: none;
+    text-shadow: 0 0 10px rgba(255,107,53,0.5);
+}
+
+.search-bar {
+    max-width: 500px;
+    position: relative;
+}
+
+.search-bar input {
+    border-radius: 25px;
+    padding: 10px 45px 10px 20px;
+    border: 2px solid #2a2a2a;
+    width: 100%;
+    background: #0a0a0a;
+    color: #e0e0e0;
+    transition: all 0.3s;
+}
+
+.search-bar input:focus {
+    outline: none;
+    border-color: #ff6b35;
+    box-shadow: 0 0 10px rgba(255,107,53,0.3);
+}
+
+.search-bar input::placeholder {
+    color: #666;
+}
+
+.search-bar button {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: #ff6b35;
+    color: white;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    transition: all 0.3s;
+}
+
+.search-bar button:hover {
+    background: #ff5722;
+    box-shadow: 0 0 15px rgba(255,107,53,0.6);
+}
+
+.header-icons a {
+    color: #e0e0e0;
+    font-size: 1.4rem;
+    margin-left: 20px;
+    position: relative;
+    transition: all 0.3s;
+}
+
+.header-icons a:hover {
+    color: #ff6b35;
+    transform: scale(1.1);
+}
+
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #ff6b35;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(255,107,53,0.6);
+}
+
+/* ========== NAVIGATION ========== */
+.main-nav {
+    background: #141414;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.main-nav a {
+    color: #b0b0b0;
+    text-decoration: none;
+    padding: 15px 20px;
+    display: inline-block;
+    font-weight: 500;
+    transition: all 0.3s;
+    border-bottom: 3px solid transparent;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: #ff6b35;
+    background: #1a1a1a;
+    border-bottom-color: #ff6b35;
+}
+
+/* ========== BUTTONS ========== */
+.btn-primary {
+    background: #ff6b35;
+    border: none;
+    color: white;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover {
+    background: #ff5722;
+    box-shadow: 0 4px 15px rgba(255,107,53,0.4);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: #28a745;
+    border: none;
+}
+
+.btn-success:hover {
+    background: #218838;
+    box-shadow: 0 4px 15px rgba(40,167,69,0.4);
+}
+
+.btn-warning {
+    background: #ffc107;
+    border: none;
+    color: #000;
+}
+
+.btn-danger {
+    background: #dc3545;
+    border: none;
+}
+
+/* ========== CARDS ========== */
+.card {
+    background: #141414;
+    border: 1px solid #2a2a2a;
+    color: #e0e0e0;
+}
+
+.card-header {
+    background: #1a1a1a;
+    border-bottom: 1px solid #2a2a2a;
+    color: #ff6b35;
+}
+
+/* ========== FORMS ========== */
+.form-control {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    color: #e0e0e0;
+}
+
+.form-control:focus {
+    background: #1a1a1a;
+    border-color: #ff6b35;
+    color: #e0e0e0;
+    box-shadow: 0 0 10px rgba(255,107,53,0.3);
+}
+
+.form-control::placeholder {
+    color: #666;
+}
+
+.form-label {
+    color: #b0b0b0;
+}
+
+/* ========== TABLES ========== */
+.table {
+    color: #e0e0e0;
+}
+
+.table-dark {
+    background: #1a1a1a;
+}
+
+.table-hover tbody tr:hover {
+    background: #1a1a1a;
+}
+
+/* ========== ALERTS ========== */
+.alert-success {
+    background: #1a3a1a;
+    border-color: #28a745;
+    color: #4ade80;
+}
+
+.alert-danger {
+    background: #3a1a1a;
+    border-color: #dc3545;
+    color: #f87171;
+}
+
+.alert-warning {
+    background: #3a3a1a;
+    border-color: #ffc107;
+    color: #fbbf24;
+}
+
+.alert-info {
+    background: #1a2a3a;
+    border-color: #17a2b8;
+    color: #60a5fa;
+}
+
+/* ========== FOOTER ========== */
+.main-footer {
+    background: #000000;
+    color: #999;
+    padding: 50px 0 20px;
+    border-top: 2px solid #ff6b35;
+}
+
+.footer-section h5 {
+    color: #ff6b35;
+    margin-bottom: 20px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-shadow: 0 0 10px rgba(255,107,53,0.3);
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 12px;
+}
+
+.footer-section ul li a {
+    color: #777;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.footer-section ul li a:hover {
+    color: #ff6b35;
+    padding-left: 5px;
+}
+
+.footer-section p {
+    color: #777;
+    line-height: 1.8;
+}
+
+.footer-bottom {
+    border-top: 1px solid #1a1a1a;
+    margin-top: 40px;
+    padding-top: 25px;
+    text-align: center;
+    color: #555;
+}
+
+/* ========== TEXT COLORS ========== */
+.text-muted {
+    color: #666 !important;
+}
+
+.text-primary {
+    color: #ff6b35 !important;
+}
+
+.text-success {
+    color: #4ade80 !important;
+}
+
+.text-danger {
+    color: #f87171 !important;
+}
+
+.text-warning {
+    color: #fbbf24 !important;
+}
+
+/* ========== BADGES ========== */
+.badge {
+    font-weight: 600;
+}
+
+.bg-primary {
+    background: #ff6b35 !important;
+}
+
+.bg-success {
+    background: #28a745 !important;
+}
+
+.bg-danger {
+    background: #dc3545 !important;
+}
+
+.bg-warning {
+    background: #ffc107 !important;
+    color: #000 !important;
+}
+
+.bg-info {
+    background: #17a2b8 !important;
+}
+
+.bg-dark {
+    background: #1a1a1a !important;
+}
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #2a2a2a;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ff6b35;
+}

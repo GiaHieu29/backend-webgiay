@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chính sách đổi trả - Hieu Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+        }
+        
+        .navbar {
+            background: #1a1a1a !important;
+            border-bottom: 2px solid #ff6b35;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        
+        .navbar-brand {
+            color: #ff6b35 !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-shadow: 0 0 10px rgba(255,107,53,0.5);
+        }
+        
+        .nav-link {
+            color: #b0b0b0 !important;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: #ff6b35 !important;
+        }
+        
+        h1, h2, h3 {
+            color: #ff6b35;
+            text-shadow: 0 0 15px rgba(255,107,53,0.3);
+        }
+        
+        .content-section {
+            background: #141414;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        
+        .policy-item {
+            background: #1a1a1a;
+            border-left: 4px solid #ff6b35;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        
+        .policy-item h4 {
+            color: #ff6b35;
+            margin-bottom: 15px;
+        }
+        
+        .policy-item ul {
+            color: #b0b0b0;
+            line-height: 1.8;
+        }
+        
+        footer {
+            background: #000000;
+            color: #999;
+            border-top: 2px solid #ff6b35;
+            margin-top: 80px;
+        }
+        
+        .dropdown-item:hover {
+            background: #2a2a2a !important;
+            color: #ff6b35 !important;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <i class="bi bi-shop"></i> HIEU STORE
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/">Trang chủ</a></li>
+                <li class="nav-item"><a class="nav-link" href="/product">Sản phẩm</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle active" href="#" id="supportDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Hỗ trợ
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="supportDropdown" style="background: #1a1a1a; border: 1px solid #ff6b35;">
+                        <li><a class="dropdown-item active" href="/chinh-sach-doi-tra" style="color: #ff6b35;"><i class="bi bi-arrow-repeat"></i> Chính sách đổi trả</a></li>
+                        <li><a class="dropdown-item" href="/huong-dan-mua-hang" style="color: #b0b0b0;"><i class="bi bi-book"></i> Hướng dẫn mua hàng</a></li>
+                        <li><a class="dropdown-item" href="/phuong-thuc-thanh-toan" style="color: #b0b0b0;"><i class="bi bi-credit-card"></i> Phương thức thanh toán</a></li>
+                        <li><hr class="dropdown-divider" style="border-color: #2a2a2a;"></li>
+                        <li><a class="dropdown-item" href="/lien-he" style="color: #b0b0b0;"><i class="bi bi-envelope-heart"></i> Liên hệ</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="/cart"><i class="bi bi-cart3"></i> Giỏ hàng</a></li>
+                <li class="nav-item"><a class="nav-link" href="/login"><i class="bi bi-person"></i> Đăng nhập</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Content -->
+<div class="container mt-5">
+    <h1 class="text-center mb-5">
+        <i class="bi bi-arrow-repeat"></i> Chính sách đổi trả
+    </h1>
+
+    <div class="content-section">
+        <div class="policy-item">
+            <h4><i class="bi bi-1-circle"></i> Điều kiện đổi trả</h4>
+            <ul>
+                <li>Sản phẩm còn nguyên tem, mác, chưa qua sử dụng</li>
+                <li>Sản phẩm không bị dơ bẩn, hư hỏng do người mua</li>
+                <li>Có hóa đơn mua hàng hoặc đơn hàng điện tử</li>
+                <li>Thời gian đổi trả trong vòng 7 ngày kể từ ngày nhận hàng</li>
+            </ul>
+        </div>
+
+        <div class="policy-item">
+            <h4><i class="bi bi-2-circle"></i> Trường hợp được đổi trả</h4>
+            <ul>
+                <li>Sản phẩm bị lỗi do nhà sản xuất</li>
+                <li>Giao sai size, sai màu, sai mẫu</li>
+                <li>Sản phẩm bị hư hỏng trong quá trình vận chuyển</li>
+                <li>Không vừa size (đổi size trong vòng 3 ngày)</li>
+            </ul>
+        </div>
+
+        <div class="policy-item">
+            <h4><i class="bi bi-3-circle"></i> Quy trình đổi trả</h4>
+            <ul>
+                <li><strong>Bước 1:</strong> Liên hệ hotline 1900-HIEU hoặc email support@hieustore.com</li>
+                <li><strong>Bước 2:</strong> Cung cấp thông tin đơn hàng và lý do đổi trả</li>
+                <li><strong>Bước 3:</strong> Đóng gói sản phẩm và gửi về địa chỉ của chúng tôi</li>
+                <li><strong>Bước 4:</strong> Nhận sản phẩm mới hoặc hoàn tiền trong 3-5 ngày làm việc</li>
+            </ul>
+        </div>
+
+        <div class="policy-item">
+            <h4><i class="bi bi-4-circle"></i> Chi phí đổi trả</h4>
+            <ul>
+                <li>Miễn phí đổi trả nếu lỗi do shop (sai hàng, lỗi sản xuất)</li>
+                <li>Khách hàng chịu phí ship nếu đổi size hoặc đổi ý</li>
+                <li>Hoàn tiền 100% nếu sản phẩm lỗi không thể đổi</li>
+            </ul>
+        </div>
+
+        <div class="policy-item">
+            <h4><i class="bi bi-5-circle"></i> Lưu ý quan trọng</h4>
+            <ul>
+                <li>Sản phẩm sale off, khuyến mãi không áp dụng đổi trả</li>
+                <li>Không hỗ trợ đổi trả đối với sản phẩm đã qua sử dụng</li>
+                <li>Vui lòng quay video khi mở hàng để làm bằng chứng nếu có vấn đề</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="text-center mb-5">
+        <p style="color: #b0b0b0;">Mọi thắc mắc vui lòng liên hệ:</p>
+        <p style="color: #ff6b35; font-size: 1.2rem;">
+            <i class="bi bi-telephone-fill"></i> Hotline: 1900-HIEU | 
+            <i class="bi bi-envelope-fill"></i> Email: support@hieustore.com
+        </p>
+        <a href="/" class="btn btn-primary btn-lg mt-3">
+            <i class="bi bi-house"></i> Về trang chủ
+        </a>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="text-center p-4">
+    <p class="mb-0">© 2025 Hieu Store - All rights reserved</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

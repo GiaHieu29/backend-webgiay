@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${product.name} + ' - Hieu Store'">Chi tiết sản phẩm</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+        }
+        
+        .navbar {
+            background: #1a1a1a !important;
+            border-bottom: 2px solid #ff6b35;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        
+        .navbar-brand {
+            color: #ff6b35 !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-shadow: 0 0 10px rgba(255,107,53,0.5);
+        }
+        
+        .nav-link {
+            color: #b0b0b0 !important;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: #ff6b35 !important;
+        }
+        
+        .breadcrumb {
+            background: #141414;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border: 1px solid #2a2a2a;
+        }
+        
+        .breadcrumb-item a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        
+        .breadcrumb-item.active {
+            color: #999;
+        }
+        
+        .product-image {
+            max-width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #141414;
+            border: 1px solid #2a2a2a;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        
+        .product-info-section {
+            background: #141414;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #2a2a2a;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        
+        h1 {
+            color: #e0e0e0;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        h5 {
+            color: #ff6b35;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .badge {
+            background: #ff6b35 !important;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-right: 8px;
+            box-shadow: 0 0 10px rgba(255,107,53,0.4);
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            color: #ff6b35;
+            font-weight: bold;
+            text-shadow: 0 0 15px rgba(255,107,53,0.3);
+            margin: 20px 0;
+        }
+        
+        .text-success {
+            color: #28a745 !important;
+        }
+        
+        .text-danger {
+            color: #dc3545 !important;
+        }
+        
+        .form-label {
+            color: #ff6b35;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            background: #0a0a0a;
+            border: 1px solid #2a2a2a;
+            color: #e0e0e0;
+        }
+        
+        .form-control:focus {
+            background: #0a0a0a;
+            border-color: #ff6b35;
+            color: #e0e0e0;
+            box-shadow: 0 0 10px rgba(255,107,53,0.3);
+        }
+        
+        .btn-primary {
+            background: #ff6b35;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: #ff5722;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(255,107,53,0.5);
+        }
+        
+        .btn-primary:disabled {
+            background: #2a2a2a;
+            color: #666;
+        }
+        
+        .btn-outline-primary {
+            border-color: #ff6b35;
+            color: #ff6b35;
+        }
+        
+        .btn-outline-primary:hover {
+            background: #ff6b35;
+            border-color: #ff6b35;
+            color: white;
+        }
+        
+        footer {
+            background: #000000;
+            color: #999;
+            border-top: 2px solid #ff6b35;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <i class="bi bi-shop"></i> HIEU STORE
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/">Trang chủ</a></li>
+                <li class="nav-item"><a class="nav-link" href="/product">Sản phẩm</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="supportDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Hỗ trợ
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="supportDropdown" style="background: #1a1a1a; border: 1px solid #ff6b35;">
+                        <li><a class="dropdown-item" href="/chinh-sach-doi-tra" style="color: #b0b0b0;"><i class="bi bi-arrow-repeat"></i> Chính sách đổi trả</a></li>
+                        <li><a class="dropdown-item" href="/huong-dan-mua-hang" style="color: #b0b0b0;"><i class="bi bi-book"></i> Hướng dẫn mua hàng</a></li>
+                        <li><a class="dropdown-item" href="/phuong-thuc-thanh-toan" style="color: #b0b0b0;"><i class="bi bi-credit-card"></i> Phương thức thanh toán</a></li>
+                        <li><hr class="dropdown-divider" style="border-color: #2a2a2a;"></li>
+                        <li><a class="dropdown-item" href="/lien-he" style="color: #ff6b35;"><i class="bi bi-envelope-heart"></i> Liên hệ</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="/cart"><i class="bi bi-cart3"></i> Giỏ hàng</a></li>
+                
+                <!-- Hiện Đăng nhập nếu chưa login -->
+                <li class="nav-item" th:if="${session.username == null}">
+                    <a class="nav-link" href="/login"><i class="bi bi-person"></i> Đăng nhập</a>
+                </li>
+                
+                <!-- Hiện username và menu nếu đã login -->
+                <li class="nav-item dropdown" th:if="${session.username != null}">
+                    <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="color: #ff6b35;">
+                        <i class="bi bi-person-circle"></i> <span th:text="${session.username}">User</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end" aria-labelledby="userDropdown" style="background: #1a1a1a; border: 1px solid #ff6b35;">
+                        <li><a class="dropdown-item" href="/profile" style="color: #b0b0b0;"><i class="bi bi-person"></i> Tài khoản</a></li>
+                        <li><a class="dropdown-item" href="/order-history" style="color: #b0b0b0;"><i class="bi bi-clock-history"></i> Lịch sử đơn hàng</a></li>
+                        <li th:if="${session.role == 'ADMIN'}"><hr class="dropdown-divider" style="border-color: #2a2a2a;"></li>
+                        <li th:if="${session.role == 'ADMIN'}"><a class="dropdown-item" href="/admin/dashboard" style="color: #ff6b35;"><i class="bi bi-speedometer2"></i> Admin Panel</a></li>
+                        <li><hr class="dropdown-divider" style="border-color: #2a2a2a;"></li>
+                        <li><a class="dropdown-item" href="/logout" style="color: #dc3545;"><i class="bi bi-box-arrow-right"></i> Đăng xuất</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Product Detail -->
+<div class="container mt-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a href="/product">Sản phẩm</a></li>
+            <li class="breadcrumb-item active" th:text="${product.name}">Chi tiết</li>
+        </ol>
+    </nav>
+
+    <div class="row mt-4 g-4">
+        <!-- Product Image -->
+        <div class="col-md-6">
+            <img th:src="${product.imageUrl}" th:alt="${product.name}" 
+                 class="product-image" onerror="this.src='/images/no-image.jpg'">
+        </div>
+
+        <!-- Product Info -->
+        <div class="col-md-6">
+            <div class="product-info-section">
+                <h1 th:text="${product.name}">Tên sản phẩm</h1>
+                
+                <div class="mb-3">
+                    <span class="badge" th:text="${product.brand}">Brand</span>
+                    <span class="badge" th:text="${product.category}">Category</span>
+                </div>
+
+                <p class="price" th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '₫'">
+                    2,500,000₫
+                </p>
+
+                <div class="mb-4">
+                    <h5><i class="bi bi-card-text"></i> Mô tả sản phẩm:</h5>
+                    <p style="color: #b0b0b0; line-height: 1.8;" th:text="${product.description}">Mô tả chi tiết về sản phẩm...</p>
+                </div>
+
+                <div class="mb-4">
+                    <h5><i class="bi bi-box-seam"></i> Tình trạng:</h5>
+                    <p th:if="${product.stock > 0}" class="text-success fw-bold">
+                        ✅ Còn hàng (<span th:text="${product.stock}">50</span> sản phẩm)
+                    </p>
+                    <p th:if="${product.stock == 0}" class="text-danger fw-bold">
+                        ❌ Hết hàng
+                    </p>
+                </div>
+
+                <!-- Add to Cart Form -->
+                <form th:action="@{/cart/add}" method="post">
+                    <input type="hidden" name="productId" th:value="${product.id}">
+                    
+                    <div class="mb-4">
+                        <label for="quantity" class="form-label">
+                            <i class="bi bi-123"></i> Số lượng:
+                        </label>
+                        <input type="number" class="form-control" id="quantity" name="quantity" 
+                               value="1" min="1" th:max="${product.stock}" style="width: 120px;"
+                               th:disabled="${product.stock == 0}">
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg" 
+                                th:disabled="${product.stock == 0}">
+                            <i class="bi bi-cart-plus"></i> Thêm vào giỏ hàng
+                        </button>
+                        <a href="/product" class="btn btn-outline-primary btn-lg">
+                            <i class="bi bi-arrow-left"></i> Quay lại danh sách
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="text-center p-4">
+    <p class="mb-0">© 2025 Hieu Store - All rights reserved</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
